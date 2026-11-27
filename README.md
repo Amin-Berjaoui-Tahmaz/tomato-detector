@@ -32,19 +32,19 @@ What the numbers mean:
 - **Ripe fruit is found well (AP50 0.65), turning fruit is the weak spot (0.31).** There are only 223 turning boxes in training, and "turning" vs "ripe" is a judgement call even for the human annotators. More labelled turning fruit is the fix.
 - **mAP50-95 is low partly because of the labels.** In the test pass the hand-drawn boxes are noticeably looser than the fruit, while the model's boxes are tight, so strict-overlap scores get penalised. On the validation frames, which come from the same pass as training, the same model scores mAP50 0.74 and mAP50-95 0.53.
 - **Speed vs accuracy is a dial.** A smaller input runs about 2× faster for about 0.1 lower mAP50. Which point is right depends on your camera and hardware.
-- **It does not transfer to a different greenhouse for free.** On stock footage of a different variety, close up and in bright light, it mislabels red fruit. That's expected with 252 training images from one site, and it's the reason to train on your own images.
+- **It does not transfer to a different greenhouse for free.** On stock footage of a different variety, close up and in bright light, it mislabels red fruit. That's expected with 252 training images from one site: a new site needs its own labelled images.
 
 INT8 quantization was tried: 576 px went from 3 to 4 FPS but lost 0.03 mAP50, so it isn't used.
 
-## "Train a detector on my images": what you get
+## Reusing it for another detection task
 
-This repo is the template I use for that job:
+The pipeline isn't tomato-specific. For a new dataset the steps are the same:
 
 1. **Data check:** class counts, label quality, and a split that doesn't leak (by session, camera or date, not at random).
-2. **Fine-tuning** of an Apache-2.0 model (RF-DETR). You own the result, with no AGPL strings attached, unlike Ultralytics YOLO.
+2. **Fine-tuning** of an Apache-2.0 model (RF-DETR), so the trained model has no AGPL strings attached, unlike Ultralytics YOLO.
 3. **An honest evaluation:** mAP and per-class AP on held-out data, plus pictures of where it fails.
-4. **An ONNX model and a speed benchmark** on your target hardware (CPU, Jetson, or GPU).
-5. **A demo video** and a short report.
+4. **An ONNX model and a speed benchmark** on the target hardware (CPU, Jetson, or GPU).
+5. **A demo video** of the model on held-out footage.
 
 ## Run it
 
